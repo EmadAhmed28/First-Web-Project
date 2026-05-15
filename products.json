@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1",
+    "name": "iPhone 15 Pro Max",
+    "description": "256GB, Super Retina XDR",
+    "price": 5499,
+    "image": "imges/prod1.jpg"
+  },
+  {
+    "id": "2",
+    "name": "Redmi Note 13 Pro+",
+    "description": "AMOLED 120Hz, 12GB RAM",
+    "price": 1399,
+    "image": "imges/prod2.jpg"
+  },
+  {
+        "id": "3",
+    "name": "Infinix Zero Ultra",
+    "description": "5G, 180W Fast Charge",
+    "price": 1799,
+    "image": "imges/prod3.jpg"
+  },
+  {
+        "id": "4",
+    "name": "Tecno Phantom X2 Pro",
+    "description": "Retractable lens, 12GB RAM",
+    "price": 2099,
+    "image": "imges/prod4.jpg"
+  },
+  {
+        "id": "5",
+    "name": "Motorola Razr 40 Ultra",
+    "description": "Foldable, 6.9” AMOLED",
+    "price": 3899,
+    "image": "imges/prod5.jpg"
+  },
+  {
+    "id": "6",
+    "name": "Huawei Mate X3",
+    "description": "Foldable, OLED display",
+    "price": 7299,
+    "image": "imges/prod6.jpg"
+  },
+  {
+    "id": "7",
+    "name": "Galaxy Z Fold 5",
+    "description": "7.6\" Dynamic AMOLED 2X",
+    "price": 6799,
+    "image": "imges/prod7.jpg"
+  },
+  {
+    "id": "8",
+    "name": "Galaxy Z Flip 5",
+    "description": "3.4\" cover + 6.7\" main screen",
+    "price": 4199,
+    "image": "imges/prod8.jpg"
+  }
+]

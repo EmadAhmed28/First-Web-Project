@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .table-wrapper {
+      width: 70%;
+      margin: auto;
+      margin-top: 50px;
+    }
+    img {
+      width: 100px;
+      height: auto;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+    }
+    .navbar-nav .nav-link {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin: 5px;
+  padding: 6px 12px;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: #f0f0f0;
+  border-color: #007bff;
+  color: #007bff;
+}
+  </style>
+</head>
+<body>
+
+
+<!-- Navbarrr -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="imges/logo3.jpg" alt="Logo" style="height: 40px;"> Mobile Store
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="ourproduct.html">Our Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="searchproduct.html">Search Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="buy.html">Buy</a></li>
+        <li class="nav-item"><a class="nav-link" href="mycart.html">MyCart</a></li>
+        <li class="nav-item"><a class="nav-link text-danger" href="login.html">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="table-wrapper">
+    <h2 class="text-center mb-4">Available Products</h2>
+    <table class="table table-bordered table-striped animate_animated animate_fadeInDownBig">
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Image</th>
+        </tr>
+      </thead>
+      <tbody id="productTable">
+       
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    fetch('products.txt')
+      .then(res => res.text())
+      .then(data => {
+        const products = JSON.parse(data);
+        const table = document.getElementById("productTable");
+
+        products.forEach(item => {
+          const row = `
+            <tr>
+              <td>${item.name}</td>
+              <td>${item.description}</td>
+              <td>${item.price} <img src="imges/rial.jpg" style="height: 16px; width: 16px;"></td>
+              <td><img src="${item.image}" alt="${item.name}"></td>
+            </tr>`;
+          table.innerHTML += row;
+        });
+      })
+      .catch(err => console.error("فشل تحميل المنتجات:", err));
+      fetch('/all_products');
+      
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

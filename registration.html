@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+   
+    #bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+}
+
+#bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/imges/Regimg2.jpg') center center / cover no-repeat;
+  filter: blur(8px);
+  transform: scale(1.1); 
+}
+
+    .register-box {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 80px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .error-label {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div id="bg"></div>
+
+ 
+  <div class="register-box">
+    <h3 class="text-center mb-4">Registration</h3>
+    <form id="registerForm" method="POST" action="/register">
+      <div class="mb-3">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" class="form-control" placeholder="Enter username" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" id="passLabel">Password</label>
+        <input type="password" name="password" id="password" class="form-control" placeholder="Enter password" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="confirm" id="confirmLabel">Confirm Password</label>
+        <input type="password" id="confirm" class="form-control" placeholder="Confirm password" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" class="form-control" placeholder="Enter email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="age" id="ageLabel">Age</label>
+        <input type="number" name="age" id="age" class="form-control" placeholder="Your age" min="1" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="dob">Date of Birth</label>
+        <input type="date" name="dob" id="dob" class="form-control">
+      </div>
+
+      <div class="form-check mb-3">
+        <input type="checkbox" id="agree" class="form-check-input">
+        <label for="agree" id="agreeLabel" class="form-check-label">I agree to the terms</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      const pass = document.getElementById("password");
+      const confirm = document.getElementById("confirm");
+      const age = document.getElementById("age");
+      const agree = document.getElementById("agree");
+      let valid = true;
+
+      // ترست ستايل ال ليبل
+      document.getElementById("passLabel").style.color = '';
+      document.getElementById("confirmLabel").style.color = '';
+      document.getElementById("agreeLabel").style.color = '';
+      document.getElementById("ageLabel").style.color = '';
+
+      // تشيك على الباسوورد نفس الشي
+      if (pass.value !== confirm.value) {
+        alert("Passwords do not match!");
+        document.getElementById("passLabel").style.color = "red";
+        document.getElementById("confirmLabel").style.color = "red";
+        valid = false;
+      }
+
+      // يشيك ع العمر
+      if (parseInt(age.value) <= 10) {
+        alert("Age must be above 10.");
+        document.getElementById("ageLabel").style.color = "red";
+        valid = false;
+      }
+
+      // Check agree
+      if (!agree.checked) {
+        alert("You must agree to continue.");
+        document.getElementById("agreeLabel").style.color = "red";
+        valid = false;
+      }
+
+      if (!valid) e.preventDefault();
+    });
+  </script>
+
+</body>
+</html>

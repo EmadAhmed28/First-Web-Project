@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mobile Store - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+    }
+
+    .product-img:hover {
+      transform: scale(1.05);
+      transition: 0.3s ease;
+    }
+
+    .team-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    footer {
+      background: #f8f9fa;
+      padding: 40px 0;
+    }
+
+    .contact-icons i {
+      font-size: 24px;
+      margin-right: 15px;
+    }
+
+    .card:hover {
+  transform: scale(1.03);
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+}
+
+.navbar-bordered {
+    border-bottom: 2px solid #222;
+  
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm border-bottom">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="imges/logo3.jpg" alt="Logo" style="height: 40px;"> Mobile Store
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="ourproduct.html">Our Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="searchproduct.html">Search Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="buy.html">Buy</a></li>
+        <li class="nav-item"><a class="nav-link" href="mycart.html">MyCart</a></li>
+        <li class="nav-item"><a class="nav-link text-danger" href="login.html">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Welcome -->
+<div class="text-center mt-4">
+  <h1 class="text-center mt-4">Welcome, <span id="userWelcome">Emad</span></h1>
+</div>
+
+<!-- Carousel -->
+<div id="carouselExampleIndicators" class="carousel slide mt-4" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="imges/phone1.jpg" class="d-block w-100" alt="Phone 1">
+    </div>
+    <div class="carousel-item">
+      <img src="imges/phone2.jpg" class="d-block w-100" alt="Phone 2">
+    </div>
+    <div class="carousel-item">
+      <img src="imges/phone3.jpg" class="d-block w-100" alt="Phone 3">
+    </div>
+    <div class="carousel-item">
+      <img src="imges/phone4.jpg" class="d-block w-100" alt="Phone 4">
+    </div>
+  </div>
+</div>
+
+<!-- Jumbotron -->
+<div class="container mt-5 text-center">
+  <div class="p-5 bg-light rounded-3">
+    <h2>&lt;ODE Store</h2>
+    <p class="lead">Your destination for the latest smartphones with the best prices and service.</p>
+  </div>
+</div>
+
+<!-- Products -->
+<!-- Our Products -->
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Our Products</h3>
+    <div class="row g-4">
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod1.jpg" class="card-img-top" alt="iPhone 15 Pro Max">
+          <div class="card-body">
+            <h5 class="card-title">iPhone 15 Pro Max</h5>
+            <p class="card-text">256GB, Super Retina XDR</p>
+            <h6 class="text-success">5499 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('iPhone 15 Pro Max', 5499, 'imges/prod1.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod2.jpg" class="card-img-top" alt="Redmi Note 13 Pro+">
+          <div class="card-body">
+            <h5 class="card-title">Redmi Note 13 Pro+</h5>
+            <p class="card-text">AMOLED 120Hz, 12GB RAM</p>
+            <h6 class="text-success">1399 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Redmi Note 13 Pro+', 1399, 'imges/prod2.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod3.jpg" class="card-img-top" alt="Infinix Zero Ultra">
+          <div class="card-body">
+            <h5 class="card-title">Infinix Zero Ultra</h5>
+            <p class="card-text">5G, 180W Fast Charge</p>
+            <h6 class="text-success">1799 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Infinix Zero Ultra', 1799, 'imges/prod3.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod4.jpg" class="card-img-top" alt="Tecno Phantom X2 Pro">
+          <div class="card-body">
+            <h5 class="card-title">Tecno Phantom X2 Pro</h5>
+            <p class="card-text">Retractable lens, 12GB RAM</p>
+            <h6 class="text-success">2099 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Tecno Phantom X2 Pro', 2099, 'imges/prod4.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod5.jpg" class="card-img-top" alt="Motorola Razr 40 Ultra">
+          <div class="card-body">
+            <h5 class="card-title">Motorola Razr 40 Ultra</h5>
+            <p class="card-text">Foldable, 6.9” AMOLED</p>
+            <h6 class="text-success">3899 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Motorola Razr 40 Ultra', 3899, 'imges/prod5.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod6.jpg" class="card-img-top" alt="Huawei Mate X3">
+          <div class="card-body">
+            <h5 class="card-title">Huawei Mate X3</h5>
+            <p class="card-text">Foldable, OLED display</p>
+            <h6 class="text-success">7299 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Huawei Mate X3', 7299, 'imges/prod6.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod7.jpg" class="card-img-top" alt="Galaxy Z Fold 5">
+          <div class="card-body">
+            <h5 class="card-title">Galaxy Z Fold 5</h5>
+            <p class="card-text">7.6" Dynamic AMOLED 2X</p>
+            <h6 class="text-success">6799 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Galaxy Z Fold 5', 6799, 'imges/prod7.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-3">
+        <div class="card h-100 text-center">
+          <img src="imges/prod8.jpg" class="card-img-top" alt="Galaxy Z Flip 5">
+          <div class="card-body">
+            <h5 class="card-title">Galaxy Z Flip 5</h5>
+            <p class="card-text">3.4" cover + 6.7" main screen</p>
+            <h6 class="text-success">4199 <img src="imges/rial.jpg" style="height: 16px;"></h6>
+            <button onclick="addToCart('Galaxy Z Flip 5', 4199, 'imges/prod8.jpg')" class="btn btn-primary mt-2">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+
+<!-- Our Team -->
+<div class="container mt-5">
+  <h3 class="text-center mb-4">Meet the Team</h3>
+  <div class="row text-center">
+    <div class="col-md-4">
+      <img src="imges/team1.jpg" class="team-img mb-2" alt="">
+      <h5>Ahmed</h5><p>Sales Manager</p>
+    </div>
+    <div class="col-md-4">
+      <img src="imges/team2.jpg" class="team-img mb-2" alt="">
+      <h5>Sarah</h5><p>Customer Support</p>
+    </div>
+    <div class="col-md-4">
+      <img src="imges/team3.jpg" class="team-img mb-2" alt="">
+      <h5>Omar</h5><p>Marketing Lead</p>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<div class="container mt-5">
+  <h3 class="text-center mb-4">Our Services</h3>
+  <div class="row text-center">
+    <div class="col-md-4">
+      <div class="card p-3">
+        <i class="fas fa-shipping-fast fa-2x mb-2"></i>
+        <h5>Fast Delivery</h5>
+        <p>Get your phone delivered in 24 hours</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <i class="fas fa-shield-alt fa-2x mb-2"></i>
+        <h5>Warranty</h5>
+        <p>All phones come with 1-year warranty</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <i class="fas fa-headset fa-2x mb-2"></i>
+        <h5>24/7 Support</h5>
+        <p>We are here to help anytime</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="mt-5">
+  <div class="container">
+    <div class="row">
+      <!-- Contact Us -->
+      <div class="col-md-6">
+        <h5>Contact Us</h5>
+        <p>Email: support@mobilestore.com</p>
+        <p class="contact-icons">
+          <i class="fab fa-facebook text-primary">Facebook</i>
+          <i class="fab fa-telegram text-info">telegram</i>
+          <i class="fab fa-instagram text-danger">instagram</i>
+        </p>
+      </div>
+      <!-- Google Map -->
+      <div class="col-md-6">
+        <h5>Our Location</h5>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18..." width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  
+  document.getElementById("username").textContent = sessionStorage.getItem("username") || "Guest";
+
+
+  function addToCart(productName, price, image) {
+    const product = { name: productName, price: price, image: image };
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.location.href = "ourproduct.html";
+  }
+
+ window.onload = () => {
+    const user = localStorage.getItem("username") || "Guest";
+    document.getElementById("userWelcome").textContent = user;
+  };
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
